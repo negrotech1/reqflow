@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Solicitud de Desarrollo o Adecuación de Aplicativos</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .header-table,
+        .section-table,
+        .signatures-table,
+        .validation-table,
+        .attachments-table,
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        .header-table td,
+        .header-table th,
+        .section-table td,
+        .section-table th,
+        .signatures-table td,
+        .signatures-table th,
+        .validation-table td,
+        .validation-table th,
+        .attachments-table td,
+        .attachments-table th,
+        .history-table td,
+        .history-table th {
+            border: 1px solid #000;
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .title {
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .small {
+            font-size: 10px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            background: #f2f2f2;
+        }
+
+        .label-cell {
+            width: 25%;
+            font-weight: bold;
+            background: #fafafa;
+        }
+
+        .value-cell {
+            width: 25%;
+        }
+
+        .large-box {
+            min-height: 70px;
+        }
+
+        .medium-box {
+            min-height: 50px;
+        }
+
+        .signature-box {
+            min-height: 55px;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .no-data {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <table class="header-table">
+            <tr>
+                <td rowspan="3" class="center bold" style="width: 20%;">
+                    LOGO / MEMBRETE
+                </td>
+                <td rowspan="3" class="title" style="width: 50%;">
+                    SOLICITUD DE DESARROLLO O ADECUACIÓN DE APLICATIVOS
+                </td>
+                <td class="bold" style="width: 15%;">Código</td>
+                <td style="width: 15%;">PD-330-04-F03</td>
+            </tr>
+            <tr>
+                <td class="bold">Versión</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td class="bold">F. Vigencia</td>
+                <td>2022-11-03</td>
+            </tr>
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td class="bold" style="width: 30%;">Dependencia Generadora</td>
+                <td style="width: 40%;">División de Tecnologías de la Información</td>
+                <td class="bold center" style="width: 10%;">GLPI</td>
+                <td style="width: 20%;">{{GLPI_ID}}</td>
+            </tr>
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td colspan="4" class="section-title">Datos del Solicitante</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Nombre</td>
+                <td class="value-cell">{{REQUESTER_NAME}}</td>
+                <td class="label-cell">Cargo</td>
+                <td class="value-cell">{{REQUESTER_POSITION}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Dependencia</td>
+                <td class="value-cell">{{REQUESTER_DEPARTMENT}}</td>
+                <td class="label-cell">Celular</td>
+                <td class="value-cell">{{REQUESTER_PHONE}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Correo</td>
+                <td class="value-cell">{{REQUESTER_EMAIL}}</td>
+                <td class="label-cell">Fecha de la Solicitud</td>
+                <td class="value-cell">{{REQUEST_DATE}}</td>
+            </tr>
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td colspan="4" class="section-title">Definición de la Solicitud</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Título del requerimiento</td>
+                <td colspan="3">{{TITLE}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Módulo / menú</td>
+                <td>{{MODULE_NAME}}</td>
+                <td class="label-cell">Desarrollo o Aplicación</td>
+                <td>{{SYSTEM_NAME}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Programador que levanta</td>
+                <td>{{LEAD_PROGRAMMER_USER}}</td>
+                <td class="label-cell">Coordinador</td>
+                <td>{{COORDINATOR_USER}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Tipo de Solicitud</td>
+                <td>{{REQUEST_TYPE}}</td>
+                <td class="label-cell">Otro / Cuál</td>
+                <td>{{REQUEST_TYPE_OTHER}}</td>
+            </tr>
+            <tr>
+                <td class="label-cell">Prioridad</td>
+                <td>{{PRIORITY}}</td>
+                <td class="label-cell">Fecha límite de entrega</td>
+                <td>{{DUE_DATE}}</td>
+            </tr>
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td class="section-title">Descripción de la Solicitud</td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="bold">Proceso Actual</div>
+                    <div class="large-box">{{CURRENT_PROCESS}}</div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="bold">Descripción del Requerimiento (qué)</div>
+                    <div class="large-box">{{FORMAL_DESCRIPTION}}</div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="bold">Justificación del Requerimiento (por qué)</div>
+                    <div class="large-box">{{JUSTIFICATION}}</div>
+                </td>
+            </tr>
+        </table>
+
+        <table class="attachments-table">
+            <tr>
+                <td colspan="3" class="section-title">Documentación y Anexos</td>
+            </tr>
+            <tr>
+                <th style="width: 10%;">No</th>
+                <th style="width: 45%;">Nombre del Archivo</th>
+                <th style="width: 45%;">Descripción</th>
+            </tr>
+            {{ATTACHMENTS_ROWS}}
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td class="section-title">Información Gráfica</td>
+            </tr>
+            <tr>
+                <td class="medium-box">{{GRAPHIC_INFO}}</td>
+            </tr>
+        </table>
+
+        <table class="signatures-table">
+            <tr>
+                <td colspan="3" class="section-title">Solicitantes</td>
+            </tr>
+            <tr>
+                <th style="width: 34%;">Nombre</th>
+                <th style="width: 33%;">Cargo</th>
+                <th style="width: 33%;">Firma</th>
+            </tr>
+            <tr>
+                <td>{{REQUESTER_SIGNATURE_NAME}}</td>
+                <td>Solicitante</td>
+                <td class="signature-box">{{REQUESTER_SIGNATURE_STATUS}}</td>
+            </tr>
+            <tr>
+                <td>{{MANAGER_SIGNATURE_NAME}}</td>
+                <td>Jefe Inmediato</td>
+                <td class="signature-box">{{MANAGER_SIGNATURE_STATUS}}</td>
+            </tr>
+        </table>
+
+        <table class="validation-table">
+            <tr>
+                <td colspan="4" class="section-title">Validación Tecnología</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="small">(Espacio para diligenciar por la División de Tecnología.)</td>
+            </tr>
+            <tr>
+                <th style="width: 20%;">Etapa</th>
+                <th style="width: 10%;">SI / NO</th>
+                <th style="width: 35%;">Nombre</th>
+                <th style="width: 35%;">Fecha / Observación</th>
+            </tr>
+            <tr>
+                <td>Revisado</td>
+                <td>{{REVIEWED_FLAG}}</td>
+                <td>{{REVIEWED_BY}}</td>
+                <td>{{REVIEWED_DATE}}</td>
+            </tr>
+            <tr>
+                <td>Aprobado</td>
+                <td>{{APPROVED_FLAG}}</td>
+                <td>{{APPROVED_BY}}</td>
+                <td>{{APPROVED_DATE}}</td>
+            </tr>
+            <tr>
+                <td>Asignado</td>
+                <td>{{ASSIGNED_FLAG}}</td>
+                <td>{{ASSIGNED_TO}}</td>
+                <td>{{ASSIGNED_DATE}}</td>
+            </tr>
+        </table>
+
+        <table class="history-table">
+            <tr>
+                <td colspan="5" class="section-title">Historial de Estados</td>
+            </tr>
+            <tr>
+                <th>Estado anterior</th>
+                <th>Estado nuevo</th>
+                <th>Responsable</th>
+                <th>Comentario</th>
+                <th>Fecha</th>
+            </tr>
+            {{STATUS_HISTORY_ROWS}}
+        </table>
+
+        <table class="section-table">
+            <tr>
+                <td class="section-title">Observaciones</td>
+            </tr>
+            <tr>
+                <td class="medium-box">{{OBSERVATIONS}}</td>
+            </tr>
+        </table>
+
+    </div>
+</body>
+
+</html>
